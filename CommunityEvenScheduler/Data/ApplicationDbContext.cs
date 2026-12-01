@@ -20,7 +20,7 @@ namespace CommunityEventScheduler.Data
             // Keep the Identity database configuration.
             base.OnModelCreating(builder);
 
-            // NEW: Store prices with two decimal places.
+            //NEW: Store prices with two decimal places.
             builder.Entity<PaymentPlan>()
                 .Property(p => p.Price)
                 .HasPrecision(18, 2);

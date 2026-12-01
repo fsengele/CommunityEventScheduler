@@ -1,145 +1,461 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
 @model CommunityEventScheduler.Models.Event
 
 @{
     ViewData["Title"] = "Create Event";
+
+    // NEW: Get payment plans from the controller.
+    var paymentPlans =
+        (ViewBag.PaymentPlanId as IEnumerable<SelectListItem>)
+        ?.ToList() ?? new List<SelectListItem>();
 }
 
-<h1>Create Event</h1>
+<div class="ces-create-page">
 
-<h4>Event Information</h4>
-<hr />
+    @* NEW: Professional page header. *@
+    <header class="ces-create-hero">
 
-<div class="row">
-    <div class="col-md-6">
+        <div class="ces-create-eyebrow">
+            COMMUNITY EVENT RESERVATION
+        </div>
 
-        <form asp-action="Create" method="post">
+        <h1>Create a New Event</h1>
+
+        <p>
+            Bring your community together.
+            Plan your event and reserve your date.
+        </p>
+
+        <a asp-action="Index"
+           class="ces-back-link">
+            &larr; Back to Explore Events
+        </a>
+
+    </header>
+
+    <div class="ces-create-content">
+
+        <form asp-action="Create"
+              method="post"
+              id="createEventForm">
 
             <div asp-validation-summary="ModelOnly"
-                 class="text-danger"></div>
+                 class="text-danger mb-3"></div>
 
-            <div class="form-group mb-3">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title"
-                      class="text-danger"></span>
-            </div>
+            <div class="row g-4">
 
-            <div class="form-group mb-3">
-                <label asp-for="EventDate"
-                       class="control-label"></label>
+                @* LEFT SIDE: Event information. *@
+                <div class="col-lg-7">
 
-                <input asp-for="EventDate"
-                       type="date"
-                       class="form-control" />
+                    <section class="ces-form-card">
 
-                <span asp-validation-for="EventDate"
-                      class="text-danger"></span>
-            </div>
+                        <div class="ces-card-heading">
 
-            <div class="form-group mb-3">
-                <label asp-for="StartTime"
-                       class="control-label"></label>
+                            <span class="ces-step-number">
+                                01
+                            </span>
 
-                <input asp-for="StartTime"
-                       type="time"
-                       class="form-control" />
+                            <div>
+                                <h2>Event Information</h2>
 
-                <span asp-validation-for="StartTime"
-                      class="text-danger"></span>
-            </div>
+                                <p>
+                                    Enter the details of your event.
+                                </p>
+                            </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="EndTime"
-                       class="control-label"></label>
+                        </div>
 
-                <input asp-for="EndTime"
-                       type="time"
-                       class="form-control" />
+                        <hr />
 
-                <span asp-validation-for="EndTime"
-                      class="text-danger"></span>
-            </div>
+                        <div class="row g-3">
 
-            <div class="form-group mb-3">
-                <label asp-for="Description"
-                       class="control-label"></label>
+                            @* Event title. *@
+                            <div class="col-12">
 
-                <textarea asp-for="Description"
-                          class="form-control"
-                          rows="4"></textarea>
+                                <label asp-for="Title"
+                                       class="form-label">
+                                    Event Title
+                                </label>
 
-                <span asp-validation-for="Description"
-                      class="text-danger"></span>
-            </div>
+                                <input asp-for="Title"
+                                       class="form-control"
+                                       placeholder="Enter your event title" />
 
-            <div class="form-group mb-3">
-                <label asp-for="Organizer"
-                       class="control-label"></label>
+                                <span asp-validation-for="Title"
+                                      class="text-danger"></span>
 
-                <input asp-for="Organizer"
-                       class="form-control" />
+                            </div>
 
-                <span asp-validation-for="Organizer"
-                      class="text-danger"></span>
-            </div>
+                            @* Event date. *@
+                            <div class="col-12">
 
-            <div class="form-group mb-3">
-                <label asp-for="LocationId"
-                       class="control-label">
-                    Location
-                </label>
+                                <label asp-for="EventDate"
+                                       class="form-label">
+                                    Event Date
+                                </label>
 
-                <select asp-for="LocationId"
-                        class="form-control"
-                        asp-items="ViewBag.LocationId">
+                                <input asp-for="EventDate"
+                                       type="date"
+                                       class="form-control" />
 
-                    <option value="">
-                        -- Select Location --
-                    </option>
+                                <span asp-validation-for="EventDate"
+                                      class="text-danger"></span>
 
-                </select>
+                            </div>
 
-                <span asp-validation-for="LocationId"
-                      class="text-danger"></span>
-            </div>
+                            @* Start time. *@
+                            <div class="col-md-6">
 
-            <div class="form-group mb-3">
-                <label asp-for="EventCategoryId"
-                       class="control-label">
-                    Event Category
-                </label>
+                                <label asp-for="StartTime"
+                                       class="form-label">
+                                    Start Time
+                                </label>
 
-                <select asp-for="EventCategoryId"
-                        class="form-control"
-                        asp-items="ViewBag.EventCategoryId">
+                                <input asp-for="StartTime"
+                                       type="time"
+                                       class="form-control" />
 
-                    <option value="">
-                        -- Select Category --
-                    </option>
+                                <span asp-validation-for="StartTime"
+                                      class="text-danger"></span>
 
-                </select>
+                            </div>
 
-                <span asp-validation-for="EventCategoryId"
-                      class="text-danger"></span>
-            </div>
+                            @* End time. *@
+                            <div class="col-md-6">
 
-            <div class="form-group">
-                <input type="submit"
-                       value="Create Event"
-                       class="btn btn-primary" />
+                                <label asp-for="EndTime"
+                                       class="form-label">
+                                    End Time
+                                </label>
+
+                                <input asp-for="EndTime"
+                                       type="time"
+                                       class="form-control" />
+
+                                <span asp-validation-for="EndTime"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            @* Organizer. *@
+                            <div class="col-12">
+
+                                <label asp-for="Organizer"
+                                       class="form-label">
+                                    Organizer
+                                </label>
+
+                                <input asp-for="Organizer"
+                                       class="form-control"
+                                       placeholder="Organizer or organization name" />
+
+                                <span asp-validation-for="Organizer"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            @* Location. *@
+                            <div class="col-md-6">
+
+                                <label asp-for="LocationId"
+                                       class="form-label">
+                                    Location
+                                </label>
+
+                                <select asp-for="LocationId"
+                                        class="form-select"
+                                        asp-items="ViewBag.LocationId">
+
+                                    <option value="">
+                                        Select Location
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="LocationId"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            @* Event category. *@
+                            <div class="col-md-6">
+
+                                <label asp-for="EventCategoryId"
+                                       class="form-label">
+                                    Event Category
+                                </label>
+
+                                <select asp-for="EventCategoryId"
+                                        class="form-select"
+                                        asp-items="ViewBag.EventCategoryId">
+
+                                    <option value="">
+                                        Select Category
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="EventCategoryId"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            @* Event description. *@
+                            <div class="col-12">
+
+                                <label asp-for="Description"
+                                       class="form-label">
+                                    Event Description
+                                </label>
+
+                                <textarea asp-for="Description"
+                                          class="form-control"
+                                          rows="5"
+                                          maxlength="500"
+                                          placeholder="Tell us more about your event..."></textarea>
+
+                                <span asp-validation-for="Description"
+                                      class="text-danger"></span>
+
+                                <small class="text-muted">
+                                    Maximum 500 characters.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                @* RIGHT SIDE: Payment plan and summary. *@
+                <div class="col-lg-5">
+
+                    <section class="ces-form-card">
+
+                        <div class="ces-card-heading">
+
+                            <span class="ces-step-number">
+                                02
+                            </span>
+
+                            <div>
+                                <h2>Reservation Plan</h2>
+
+                                <p>
+                                    Select your preferred payment plan.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        @* NEW: Display active plans from SQL Server. *@
+                        <fieldset class="ces-payment-plans">
+
+                            <legend class="visually-hidden">
+                                Select a payment plan
+                            </legend>
+
+                            @foreach (var plan in paymentPlans)
+                            {
+                                var planText = plan.Text ?? string.Empty;
+
+                                var separator = planText.LastIndexOf(
+                                    " - $",
+                                    StringComparison.Ordinal);
+
+                                var planName = separator >= 0
+                                    ? planText.Substring(0, separator)
+                                    : planText;
+
+                                var planPrice = separator >= 0
+                                    ? planText.Substring(separator + 3)
+                                    : string.Empty;
+
+                                var inputId = $"payment-plan-{plan.Value}";
+
+                                <div class="ces-plan-option">
+
+                                    <input asp-for="PaymentPlanId"
+                                           type="radio"
+                                           id="@inputId"
+                                           value="@plan.Value"
+                                           class="ces-plan-radio"
+                                           data-plan-name="@planName"
+                                           data-plan-price="@planPrice"
+                                           required />
+
+                                    <label for="@inputId"
+                                           class="ces-plan-card">
+
+                                        <span class="ces-plan-name">
+                                            @planName
+                                        </span>
+
+                                        <span class="ces-plan-price">
+                                            @planPrice
+                                        </span>
+
+                                    </label>
+
+                                </div>
+                            }
+
+                        </fieldset>
+
+                        <span asp-validation-for="PaymentPlanId"
+                              class="text-danger"></span>
+
+                        @if (paymentPlans.Count == 0)
+                        {
+                            <div class="alert alert-warning mt-3">
+                                No payment plans are currently available.
+                            </div>
+                        }
+
+                        @* NEW: Show the selected plan and price. *@
+                        <div class="ces-booking-summary">
+
+                            <h3>Booking Summary</h3>
+
+                            <div class="ces-summary-row">
+
+                                <span>Selected Plan</span>
+
+                                <strong id="selectedPlanName">
+                                    Not selected
+                                </strong>
+
+                            </div>
+
+                            <div class="ces-summary-row">
+
+                                <span>Booking Status</span>
+
+                                <span class="ces-pending-status">
+                                    Pending
+                                </span>
+
+                            </div>
+
+                            <hr />
+
+                            <div class="ces-summary-total">
+
+                                <span>Total Amount</span>
+
+                                <strong id="selectedPlanPrice">
+                                    $0.00
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        @* Submit the event reservation. *@
+                        <button type="submit"
+                                class="btn ces-reserve-btn w-100"
+                                disabled="@(paymentPlans.Count == 0)">
+
+                            Create Reservation &rarr;
+
+                        </button>
+
+                        <p class="ces-payment-note">
+                            Payment is not collected at this step.
+                        </p>
+
+                    </section>
+
+                    @* NEW: Explain the booking process. *@
+                    <div class="ces-booking-notice">
+
+                        <h3>Reservation Information</h3>
+
+                        <p>
+                            Your selected date and location will
+                            be checked for booking conflicts.
+                        </p>
+
+                        <p class="mb-0">
+                            Your reservation will start with a
+                            Pending status.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </form>
 
     </div>
-</div>
 
-<div class="mt-3">
-    <a asp-action="Index">Back to Events</a>
 </div>
 
 @section Scripts {
+
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+
+        // NEW: Update the booking summary.
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const paymentPlans = document.querySelectorAll(
+                ".ces-plan-radio"
+            );
+
+            const planName = document.getElementById(
+                "selectedPlanName"
+            );
+
+            const planPrice = document.getElementById(
+                "selectedPlanPrice"
+            );
+
+            function updateBookingSummary() {
+
+                const selectedPlan = document.querySelector(
+                    ".ces-plan-radio:checked"
+                );
+
+                if (selectedPlan) {
+
+                    planName.textContent =
+                        selectedPlan.dataset.planName;
+
+                    planPrice.textContent =
+                        selectedPlan.dataset.planPrice || "—";
+
+                } else {
+
+                    planName.textContent = "Not selected";
+
+                    planPrice.textContent = "$0.00";
+                }
+            }
+
+            // Update the summary when the user selects a plan.
+            paymentPlans.forEach(function (plan) {
+
+                plan.addEventListener(
+                    "change",
+                    updateBookingSummary
+                );
+
+            });
+
+            // Keep the selected plan after validation errors.
+            updateBookingSummary();
+
+        });
+
+    </script>
 }

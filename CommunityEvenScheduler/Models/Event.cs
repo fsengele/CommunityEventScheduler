@@ -46,5 +46,14 @@ namespace CommunityEventScheduler.Models
 
         // Saves when the booking was created.
         public DateTime BookingCreatedAt { get; set; } = DateTime.UtcNow;
+
+        // NEW: Store the selected payment plan ID.
+        public int? PaymentPlanId { get; set; }
+
+        // NEW: Connect the event to its payment plan.
+        public PaymentPlan? PaymentPlan { get; set; }
+
+        // NEW: Save the original booking price.
+        public decimal? BookingAmount { get; set; }
     }
 }

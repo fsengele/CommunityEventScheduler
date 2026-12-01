@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261122192311_AddPaymentPlans";
+    public override string LastMigrationId => "20261125055222_AddPaymentPlanToEvent";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -34,6 +34,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<decimal?>("BookingAmount")
+                    .HasColumnType("decimal(18,2)");
 
                 b.Property<DateTime>("BookingCreatedAt")
                     .HasColumnType("datetime2");
@@ -67,6 +70,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(50)
                     .HasColumnType("nvarchar(50)");
 
+                b.Property<int?>("PaymentPlanId")
+                    .HasColumnType("int");
+
                 b.Property<string>("PaymentStatus")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -83,6 +89,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("EventCategoryId");
 
                 b.HasIndex("LocationId");
+
+                b.HasIndex("PaymentPlanId");
 
                 b.ToTable("Events");
             });
@@ -374,9 +382,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
+                b.HasOne("CommunityEventScheduler.Models.PaymentPlan", "PaymentPlan")
+                    .WithMany()
+                    .HasForeignKey("PaymentPlanId");
+
                 b.Navigation("EventCategory");
 
                 b.Navigation("Location");
+
+                b.Navigation("PaymentPlan");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

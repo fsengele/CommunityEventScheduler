@@ -1,39 +1,71 @@
+
+/* ==========================================
+   COMMUNITY EVENT SCHEDULER
+   GLOBAL COLORS
+   ========================================== */
+
+:root {
+    --ces-nav: #083d82;
+    --ces-dark: #102f54;
+    --ces-primary: #1264b1;
+    --ces-gold: #f6ca45;
+    --ces-gold-hover: #e9b928;
+    --ces-background: #f4f8fd;
+    --ces-light: #e9f1fc;
+    --ces-white: #ffffff;
+    --ces-text: #45566b;
+    --ces-muted: #64748b;
+    --ces-border: #e1e8f2;
+    --ces-gradient: linear-gradient(135deg, #102f54, #1264b1);
+    --ces-shadow: 0 5px 18px rgba(16, 47, 84, 0.06);
+    --ces-radius: 16px;
+}
+
+/* ==========================================
+   GLOBAL SETTINGS
+   ========================================== */
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-/* 1# Main navigation for Community Event Scheduler */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
 
 .ces-navbar {
-    background-color: #083d82;
+    background: var(--ces-nav);
 }
 
     .ces-navbar .navbar-brand {
@@ -49,17 +81,150 @@ body {
             color: #ffd43b !important;
         }
 
-/* =========================================
-   COMMUNITY EVENT SCHEDULER - HOME PAGE
-   ========================================= */
+/* ==========================================
+   SHARED PAGE STYLES
+   ========================================== */
 
-.community-home {
-    background-color: #f4f8fd;
-    border-radius: 16px;
-    padding: 35px 25px;
+.community-home,
+.events-page,
+.event-edit-page,
+.ces-create-page {
+    background: var(--ces-background);
+    border-radius: var(--ces-radius);
 }
 
-/* Introduction */
+.events-page,
+.ces-create-page {
+    overflow: hidden;
+}
+
+.events-hero,
+.event-details-hero,
+.event-edit-hero,
+.ces-create-hero {
+    background: var(--ces-gradient);
+    color: white;
+}
+
+    .events-hero h1,
+    .event-details-hero h1,
+    .event-edit-hero h1,
+    .ces-create-hero h1 {
+        color: white;
+    }
+
+    .events-hero-description,
+    .event-edit-hero p,
+    .ces-create-hero p {
+        color: #e0eaf9;
+        line-height: 1.7;
+    }
+
+.community-title,
+.events-section-heading h2,
+.event-card-title,
+.events-empty h3,
+.events-content .card h2,
+.ces-card-heading h2,
+.ces-booking-summary h3,
+.ces-booking-notice h3 {
+    color: var(--ces-dark);
+}
+
+.community-label,
+.events-section-label {
+    color: var(--ces-primary);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.events-eyebrow,
+.ces-create-eyebrow {
+    color: var(--ces-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+/* ==========================================
+   SHARED FORM STYLES
+   ========================================== */
+
+.events-content .form-label,
+.event-edit-page .form-label,
+.ces-create-page .form-label {
+    color: var(--ces-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.events-content .form-control,
+.events-content .form-select,
+.event-edit-page .form-control,
+.event-edit-page .form-select,
+.ces-create-page .form-control,
+.ces-create-page .form-select {
+    border: 1px solid #dce5f0;
+    border-radius: 8px;
+    min-height: 44px;
+}
+
+    .events-content .form-control:focus,
+    .events-content .form-select:focus,
+    .event-edit-page .form-control:focus,
+    .event-edit-page .form-select:focus,
+    .ces-create-page .form-control:focus,
+    .ces-create-page .form-select:focus {
+        border-color: var(--ces-primary);
+        box-shadow: 0 0 0 0.2rem rgba(18, 100, 177, 0.12);
+    }
+
+/* ==========================================
+   SHARED BUTTONS
+   ========================================== */
+
+.event-details-btn,
+.event-save-btn,
+.events-content .btn-primary {
+    background: var(--ces-primary);
+    border-color: var(--ces-primary);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+    .event-details-btn:hover,
+    .event-save-btn:hover,
+    .events-content .btn-primary:hover {
+        background: var(--ces-dark);
+        border-color: var(--ces-dark);
+        color: white;
+    }
+
+.events-create-btn,
+.ces-reserve-btn {
+    background: var(--ces-gold);
+    color: var(--ces-dark);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .events-create-btn:hover,
+    .ces-reserve-btn:hover:not(:disabled) {
+        background: var(--ces-gold-hover);
+        color: var(--ces-dark);
+    }
+
+/* ==========================================
+   HOME PAGE
+   ========================================== */
+
+.community-home {
+    padding: 35px 25px;
+}
 
 .community-intro {
     max-width: 900px;
@@ -67,36 +232,30 @@ body {
 }
 
 .community-label {
-    color: #1362b3;
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
     margin-bottom: 15px;
 }
 
 .community-title {
-    color: #102f54;
     font-size: clamp(30px, 4vw, 48px);
     font-weight: 750;
     margin-bottom: 18px;
 }
 
 .community-subtitle {
-    color: #1264b1;
+    color: var(--ces-primary);
     font-size: clamp(18px, 2.5vw, 25px);
     font-weight: 600;
     margin-bottom: 18px;
 }
 
 .community-description {
-    color: #45566b;
+    color: var(--ces-text);
     font-size: 16px;
     line-height: 1.8;
     max-width: 760px;
     margin: 0 auto;
 }
-
-/* Original flag - gentle floating movement */
 
 .flag-animation {
     animation: flagFloat 5s ease-in-out infinite;
@@ -113,26 +272,22 @@ body {
     }
 }
 
-/* Bottom messages */
-
 .community-bottom {
     margin-top: 28px;
 }
 
     .community-bottom h3 {
-        color: #102f54;
+        color: var(--ces-dark);
         font-size: 20px;
         font-weight: 600;
         margin-bottom: 10px;
     }
 
     .community-bottom p {
-        color: #64748b;
+        color: var(--ces-muted);
         font-size: 14px;
         margin-bottom: 0;
     }
-
-/* Smooth transition between messages */
 
 #communityMessage {
     transition: opacity 0.5s ease-in-out;
@@ -142,95 +297,35 @@ body {
         opacity: 0;
     }
 
-/* Mobile */
-
-@media (max-width: 576px) {
-    .community-home {
-        padding: 25px 12px;
-    }
-
-    .community-label {
-        font-size: 11px;
-    }
-
-    .community-description {
-        font-size: 14px;
-    }
-}
-
-/* 2# Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .flag-animation {
-        animation: none;
-    }
-
-    #communityMessage {
-        transition: none;
-    }
-}
-
-
 /* ==========================================
-   COMMUNITY EVENT SCHEDULER
    EXPLORE EVENTS PAGE
    ========================================== */
 
 .events-page {
-    background: #f4f8fd;
-    border-radius: 16px;
-    overflow: hidden;
     padding-bottom: 40px;
 }
 
-/* Blue hero section */
-
 .events-hero {
-    background: linear-gradient(135deg, #102f54, #1264b1);
-    color: white;
     text-align: center;
     padding: 55px 25px;
 }
 
-.events-eyebrow {
-    color: #f6ca45;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 16px;
-}
-
-.events-hero h1 {
-    font-size: clamp(30px, 4vw, 46px);
-    font-weight: 750;
-    margin-bottom: 16px;
-}
+    .events-hero h1,
+    .ces-create-hero h1 {
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 750;
+        margin-bottom: 16px;
+    }
 
 .events-hero-description {
     max-width: 650px;
     margin: 0 auto 25px;
-    color: #e0eaf9;
     font-size: 16px;
-    line-height: 1.8;
 }
-
-/* Create Event button */
 
 .events-create-btn {
-    background: #f6ca45;
-    color: #102f54;
-    font-weight: 700;
     padding: 12px 25px;
-    border-radius: 8px;
-    border: none;
 }
-
-.events-create-btn:hover {
-    background: #e9b928;
-    color: #102f54;
-}
-
-/* Main content */
 
 .events-content {
     padding: 35px 25px;
@@ -241,47 +336,47 @@ body {
 }
 
 .events-section-label {
-    color: #1264b1;
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
     margin-bottom: 8px;
 }
 
 .events-section-heading h2 {
-    color: #102f54;
     font-size: 28px;
     font-weight: 700;
 }
 
-.events-section-heading p {
-    color: #64748b;
+.events-section-heading p,
+.event-card-description,
+.events-empty p {
+    color: var(--ces-muted);
 }
 
-/* Event cards */
+/* Shared white cards */
+
+.event-card,
+.events-empty,
+.ces-form-card {
+    background: white;
+    border: 1px solid var(--ces-border);
+    border-radius: 14px;
+    box-shadow: var(--ces-shadow);
+}
 
 .event-card {
-    background: #ffffff;
-    border: 1px solid #e1e8f2;
-    border-radius: 14px;
     overflow: hidden;
     height: 100%;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 5px 18px rgba(16, 47, 84, 0.06);
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.event-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(16, 47, 84, 0.13);
-}
-
-/* Category and date */
+    .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(16, 47, 84, 0.13);
+    }
 
 .event-card-top {
-    background: #e9f1fc;
+    background: var(--ces-light);
     padding: 17px 20px;
     display: flex;
     justify-content: space-between;
@@ -291,8 +386,8 @@ body {
 }
 
 .event-category {
-    background: #ffffff;
-    color: #1264b1;
+    background: white;
+    color: var(--ces-primary);
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -300,12 +395,10 @@ body {
 }
 
 .event-date {
-    color: #45566b;
+    color: var(--ces-text);
     font-size: 12px;
     font-weight: 600;
 }
-
-/* Card content */
 
 .event-card-body {
     padding: 25px 20px;
@@ -313,14 +406,12 @@ body {
 }
 
 .event-card-title {
-    color: #102f54;
     font-size: 23px;
     font-weight: 700;
     margin-bottom: 12px;
 }
 
 .event-card-description {
-    color: #64748b;
     line-height: 1.7;
     margin-bottom: 22px;
     overflow-wrap: anywhere;
@@ -336,7 +427,7 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    color: #45566b;
+    color: var(--ces-text);
     font-size: 14px;
 }
 
@@ -344,25 +435,14 @@ body {
     flex-shrink: 0;
 }
 
-/* Card footer */
-
 .event-card-footer {
     padding: 18px 20px;
     border-top: 1px solid #e9eef5;
 }
 
 .event-details-btn {
-    background: #1264b1;
-    color: white;
     width: 100%;
     padding: 11px 15px;
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-.event-details-btn:hover {
-    background: #102f54;
-    color: white;
 }
 
 .event-manage-links {
@@ -372,182 +452,366 @@ body {
     margin-top: 15px;
 }
 
-.event-manage-links a {
-    color: #64748b;
-    font-size: 13px;
-    text-decoration: none;
-}
+    .event-manage-links a {
+        color: var(--ces-muted);
+        font-size: 13px;
+        text-decoration: none;
+    }
 
-.event-manage-links a:hover {
-    color: #1264b1;
-    text-decoration: underline;
-}
-
-/* Empty events message */
+        .event-manage-links a:hover {
+            color: var(--ces-primary);
+            text-decoration: underline;
+        }
 
 .events-empty {
-    background: white;
-    border: 1px solid #e1e8f2;
-    border-radius: 14px;
     padding: 45px 20px;
     text-align: center;
 }
 
-.events-empty h3 {
-    color: #102f54;
+/* ==========================================
+   EDIT EVENT PAGE
+   ========================================== */
+
+.event-edit-page {
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
-.events-empty p {
-    color: #64748b;
+.event-save-btn {
+    border: 1px solid var(--ces-primary);
 }
 
-/* Mobile */
+/* ==========================================
+   CREATE EVENT PAGE
+   ========================================== */
+
+.ces-create-page {
+    margin-bottom: 30px;
+}
+
+.ces-create-hero {
+    padding: 45px 35px;
+}
+
+    .ces-create-hero p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+.ces-back-link {
+    color: var(--ces-gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+    .ces-back-link:hover {
+        color: white;
+        text-decoration: underline;
+    }
+
+.ces-create-content {
+    padding: 30px;
+}
+
+.ces-form-card {
+    padding: 28px;
+}
+
+.ces-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.ces-step-number {
+    background: var(--ces-light);
+    color: var(--ces-primary);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.ces-card-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ces-card-heading p,
+.ces-payment-note {
+    color: var(--ces-muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.ces-create-page .form-control,
+.ces-create-page .form-select {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 12px 14px;
+}
+
+.ces-create-page .form-select {
+    padding-right: 36px;
+}
+
+.ces-create-page textarea {
+    resize: vertical;
+}
+
+.ces-create-page .text-danger {
+    font-size: 13px;
+}
+
+/* ==========================================
+   PAYMENT PLAN CARDS
+   ========================================== */
+
+.ces-payment-plans {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+}
+
+.ces-plan-option {
+    position: relative;
+}
+
+.ces-plan-radio {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+    accent-color: var(--ces-primary);
+    width: 18px;
+    height: 18px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.ces-plan-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 18px 20px 48px;
+    border: 2px solid var(--ces-border);
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    .ces-plan-card:hover,
+    .ces-plan-radio:checked + .ces-plan-card {
+        border-color: var(--ces-primary);
+        background: var(--ces-light);
+    }
+
+.ces-plan-radio:checked + .ces-plan-card {
+    box-shadow: var(--ces-shadow);
+}
+
+.ces-plan-radio:focus-visible + .ces-plan-card {
+    outline: 3px solid var(--ces-primary);
+    outline-offset: 3px;
+}
+
+.ces-plan-name {
+    color: var(--ces-dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ces-plan-price {
+    color: var(--ces-primary);
+    font-size: 23px;
+    font-weight: 750;
+}
+
+/* ==========================================
+   BOOKING SUMMARY
+   ========================================== */
+
+.ces-booking-summary {
+    background: var(--ces-background);
+    border: 1px solid var(--ces-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0 22px;
+}
+
+    .ces-booking-summary h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+.ces-summary-row,
+.ces-summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ces-summary-row {
+    color: var(--ces-text);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+    .ces-summary-row strong,
+    .ces-summary-total {
+        color: var(--ces-dark);
+    }
+
+.ces-summary-total {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+    .ces-summary-total strong {
+        color: var(--ces-primary);
+        font-size: 28px;
+        font-weight: 750;
+    }
+
+.ces-pending-status {
+    background: #fff3cd;
+    color: #856404;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+.ces-reserve-btn {
+    padding: 15px 20px;
+    font-size: 16px;
+}
+
+    .ces-reserve-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
+
+    .ces-reserve-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.ces-payment-note {
+    text-align: center;
+    margin-top: 14px;
+}
+
+/* Reservation information */
+
+.ces-booking-notice {
+    background: var(--ces-light);
+    border-left: 4px solid var(--ces-primary);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+    .ces-booking-notice h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .ces-booking-notice p {
+        color: var(--ces-text);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================== */
 
 @media (max-width: 576px) {
 
-    .events-hero {
-        padding: 40px 18px;
+    .community-home {
+        padding: 25px 12px;
     }
 
-    .events-content {
-        padding: 25px 15px;
+    .community-label {
+        font-size: 11px;
+    }
+
+    .community-description {
+        font-size: 14px;
+    }
+
+    .events-hero,
+    .ces-create-hero {
+        padding: 30px 20px;
+    }
+
+    .events-content,
+    .ces-create-content {
+        padding: 15px;
+    }
+
+    .event-edit-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .ces-form-card {
+        padding: 18px;
     }
 
     .event-card-title {
         font-size: 21px;
     }
+
+    .ces-card-heading h2 {
+        font-size: 18px;
+    }
+
+    .ces-plan-price {
+        font-size: 20px;
+    }
+
+    .ces-summary-total strong {
+        font-size: 24px;
+    }
 }
 
-/* Accessibility */
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .event-card {
+
+    .flag-animation {
+        animation: none;
+    }
+
+    #communityMessage,
+    .event-card,
+    .ces-plan-card,
+    .ces-reserve-btn,
+    .events-create-btn {
         transition: none;
     }
 
-    .event-card:hover {
-        transform: none;
-    }
-}
-
-/* Explore Events - Bootstrap filter styling */
-
-.events-content .card h2 {
-    color: #102f54;
-}
-
-.events-content .form-label {
-    color: #45566b;
-    font-size: 14px;
-}
-
-.events-content .form-select,
-.events-content .form-control {
-    border-color: #dce5f0;
-    border-radius: 8px;
-    min-height: 44px;
-}
-
-    .events-content .form-select:focus,
-    .events-content .form-control:focus {
-        border-color: #1264b1;
-        box-shadow: 0 0 0 0.2rem rgba(18, 100, 177, 0.12);
-    }
-
-.events-content .btn-primary {
-    background-color: #1264b1;
-    border-color: #1264b1;
-}
-
-    .events-content .btn-primary:hover {
-        background-color: #102f54;
-        border-color: #102f54;
-    }
-
-/* EVENT DETAILS PAGE*/
-
-.event-details-hero {
-    background: linear-gradient(135deg, #102f54, #1264b1);
-}
-
-    .event-details-hero h1 {
-        color: white;
-    }
-
-/* ==========================================
-   COMMUNITY EVENT SCHEDULER
-   EDIT EVENT PAGE
-   ========================================== */
-
-/* Page background */
-
-.event-edit-page {
-    background-color: #f4f8fd;
-    border-radius: 16px;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-/* Page header */
-
-.event-edit-hero {
-    background: linear-gradient(135deg, #102f54, #1264b1);
-    color: white;
-}
-
-    .event-edit-hero h1 {
-        color: white;
-    }
-
-    .event-edit-hero p {
-        color: #e0eaf9;
-    }
-
-/* Form labels */
-
-.event-edit-page .form-label {
-    color: #45566b;
-    font-size: 14px;
-}
-
-/* Form inputs */
-
-.event-edit-page .form-control,
-.event-edit-page .form-select {
-    border: 1px solid #dce5f0;
-    border-radius: 8px;
-    min-height: 44px;
-}
-
-    /* Input focus */
-
-    .event-edit-page .form-control:focus,
-    .event-edit-page .form-select:focus {
-        border-color: #1264b1;
-        box-shadow: 0 0 0 0.2rem rgba(18, 100, 177, 0.12);
-    }
-
-/* Save button */
-
-.event-save-btn {
-    background-color: #1264b1;
-    border: 1px solid #1264b1;
-    color: white;
-    font-weight: 600;
-    border-radius: 8px;
-}
-
-    .event-save-btn:hover {
-        background-color: #102f54;
-        border-color: #102f54;
-        color: white;
-    }
-
-/* Mobile */
-
-@media (max-width: 576px) {
-    .event-edit-page {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
+        .event-card:hover,
+        .ces-reserve-btn:hover:not(:disabled) {
+            transform: none;
+        }
 }
