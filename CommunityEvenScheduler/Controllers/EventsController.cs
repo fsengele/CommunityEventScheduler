@@ -179,9 +179,13 @@ namespace CommunityEventScheduler.Controllers
 
         // Only logged-in users can create events.
         [Authorize]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
             PopulateDropdowns();
+
+            // NEW: Load active payment plans for the booking form.
+            await PopulatePaymentPlansAsync();
+
             return View();
         }
 
@@ -189,7 +193,8 @@ namespace CommunityEventScheduler.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            [Bind("Title,EventDate,StartTime,EndTime,Description,Organizer,LocationId,EventCategoryId")]
+            // NEW: Accept the selected plan ID, but not the price.
+            [Bind("Title,EventDate,StartTime,EndTime,Description,Organizer,LocationId,EventCategoryId,PaymentPlanId")]
             Event eventItem)
         {
             ModelState.Remove(nameof(Event.Location));
@@ -197,6 +202,20 @@ namespace CommunityEventScheduler.Controllers
 
             if (ModelState.IsValid)
             {
+                // NEW: Find the selected active payment plan.
+                var paymentPlan = await _context.PaymentPlans
+                    .FirstOrDefaultAsync(p =>
+                        p.Id == eventItem.PaymentPlanId &&
+                        p.IsActive);
+
+                // NEW: Reject missing or inactive payment plans.
+                if (paymentPlan == null)
+                {
+                    ModelState.AddModelError(
+                        nameof(Event.PaymentPlanId),
+                        "Please select a valid payment plan.");
+                }
+
                 // Check if the selected location exists.
                 var location = await _context.Locations
                     .FindAsync(eventItem.LocationId);
@@ -222,7 +241,7 @@ namespace CommunityEventScheduler.Controllers
                     }
                 }
 
-                if (ModelState.IsValid)
+                if (ModelState.IsValid && paymentPlan != null)
                 {
                     string? userId = User.FindFirstValue(
                         ClaimTypes.NameIdentifier);
@@ -239,6 +258,12 @@ namespace CommunityEventScheduler.Controllers
                     // Payment starts as Unpaid.
                     eventItem.PaymentStatus = "Unpaid";
 
+                    // NEW: Save the selected payment plan.
+                    eventItem.PaymentPlanId = paymentPlan.Id;
+
+                    // NEW: Save the original price from the database.
+                    eventItem.BookingAmount = paymentPlan.Price;
+
                     // Save when the booking was created.
                     eventItem.BookingCreatedAt = DateTime.UtcNow;
 
@@ -251,6 +276,10 @@ namespace CommunityEventScheduler.Controllers
 
             // Return to the form if there is an error.
             PopulateDropdowns(eventItem);
+
+            // NEW: Reload the plans when the form has an error.
+            await PopulatePaymentPlansAsync(eventItem.PaymentPlanId);
+
             return View(eventItem);
         }
 
@@ -362,8 +391,14 @@ namespace CommunityEventScheduler.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Check for another event on the same date
-        // in the same city and state.
+        /// <summary>
+        /// Check for another event on the same date
+        /// </summary>
+        /// <param name="eventDate"></param>
+        /// <param name="locationId"></param>
+        /// <param name="excludeEventId"></param>
+        /// <returns></returns>
+        /// <remarks>Checks for events in the same city and state.</remarks>
         private async Task<bool> HasBookingConflict(
             DateTime eventDate,
             int locationId,
@@ -376,7 +411,9 @@ namespace CommunityEventScheduler.Controllers
             if (location == null)
                 return false;
 
-            // Check if another event is already booked.
+            /// <summary>
+            ///    Check if another event is already booked.
+            /// </summary>
             return await _context.Events.AnyAsync(e =>
                 e.EventDate.Date == eventDate.Date &&
                 e.Location != null &&
@@ -386,8 +423,12 @@ namespace CommunityEventScheduler.Controllers
                  e.Id != excludeEventId.Value));
         }
 
-        // Check if the logged-in user owns this event.
-        // Admin access works when the Admin role is configured.
+        /// <summary>
+        ///    Check if the logged-in user owns this event.
+        /// </summary>
+        /// <param name="eventItem"></param>
+        /// <returns></returns>
+        /// <remarks>Admin access works when the Admin role is configured.</remarks>
         private bool CanManageEvent(Event eventItem)
         {
             string? userId = User.FindFirstValue(
@@ -400,6 +441,31 @@ namespace CommunityEventScheduler.Controllers
                 return true;
 
             return eventItem.CreatedByUserId == userId;
+        }
+
+        // NEW: Fill the payment plan dropdown with active plans.
+        private async Task PopulatePaymentPlansAsync(
+            int? selectedPlanId = null)
+        {
+            var plans = await _context.PaymentPlans
+                .Where(p => p.IsActive)
+                .OrderBy(p => p.DisplayOrder)
+                .ThenBy(p => p.Id)
+                .ToListAsync();
+
+            // NEW: Show the plan name and price together.
+            var planOptions = plans.Select(p => new
+            {
+                p.Id,
+                Name = $"{p.Name} - ${p.Price:0.00}"
+            }).ToList();
+
+            ViewData["PaymentPlanId"] = new SelectList(
+                planOptions,
+                "Id",
+                "Name",
+                selectedPlanId
+            );
         }
 
         // Fill Location and Category dropdowns.
