@@ -1,155 +1,200 @@
 # Community Event Scheduler
 
-## Project Description
+A community event planning application for the Congolese (DRC) community in Washington State.
 
-Community Event Scheduler is an ASP.NET Core MVC web application for the Congolese (DRC) community in Washington State.
+Built by **Francis Sengele** with **ASP.NET Core MVC, C#, Entity Framework Core, and SQL Server**.
 
-The goal of this website is to help event organizers plan their events, check available dates, and avoid scheduling conflicts in the community.
+## Why I Built This Project
 
-Visitors can view upcoming events for free and search by city, date, or event category.
+Community members often attend the same weddings, conferences, celebrations, and religious events. When organizers schedule events on the same day in the same area, people may have to choose between them.
 
-Event organizers will be able to create an account, check if a date is available, reserve that date, and pay a reservation fee to publish their event.
+I built Community Event Scheduler to give organizers one place to check upcoming events before choosing a date.
 
-The website is not for selling tickets or booking seats for event participants. It is for organizing, reserving dates, and advertising community events.
-
-## How the Website Will Work
-
-1. An organizer visits the website to check upcoming community events.
-2. The organizer selects a date and location.
-3. The system checks for other events scheduled on the same date within a nearby area.
-4. If the date is available, the organizer can submit an event reservation.
-5. The organizer pays the reservation fee.
-6. After confirmation, the event is published on the community calendar.
-7. The organizer's invitation or event flyer can also appear on the website as an advertisement.
-
-## Scheduling Conflict Rules
-
-The website will use location and distance to help prevent scheduling conflicts.
-
-We plan to start with a distance of 30 miles between events on the same date.
-
-For example:
-
-- An event in Seattle and another event in Bellevue on the same date may create a conflict because the cities are close.
-- An event in Olympia and another event in Kirkland may be allowed on the same date because the cities are farther apart.
-
-The 30-mile distance is our starting rule and may be adjusted after testing.
-
-## Examples of Community Events
-
-- Weddings
-- Funerals
-- Birthday parties
-- Community meetings
-- Conferences
-- Celebrations
-- Religious events
-- Other community events
+The application supports event discovery, date coordination, and community announcements. The long-term goal is to let organizers reserve available dates, pay a reservation fee, and publish their event invitations.
 
 ## Current Features
 
-These features have been developed or are being tested:
+The current implementation includes the following features. Testing and improvements are ongoing.
 
-- User registration and login using ASP.NET Core Identity
-- Create, view, edit, and delete events
-- Manage event locations
-- Manage event categories
-- View upcoming community events
-- Search and filter events by city, category, and date
-- Responsive event pages using Bootstrap
+- Account registration and login with ASP.NET Core Identity.
+- Create, view, edit, and delete events.
+- Manage event locations and categories.
+- Search events by city, date, and category.
+- Check for scheduling conflicts when creating an event.
+- Display a validation message when a date is already booked in the selected city and state.
+- Require login to create events.
+- Check event ownership before editing or deleting an event, with administrator access when the Admin role is configured.
+- Display event pages with Bootstrap.
 
-Some features still need additional testing and security improvements.
+## Scheduling Conflict Detection
 
-## Planned Features
+When an organizer submits a new event, the application checks existing events for a matching calendar date, city, and state.
 
-- Require login before creating or reserving an event
-- Allow organizers to manage only their own events
-- Check date availability before booking
-- Detect scheduling conflicts using distance between locations
-- Reserve available event dates
-- Accept payment for event reservations
-- Send email confirmation after a successful reservation
-- Allow organizers to upload event invitations or flyers
-- Display event advertisements on the home page
-- Automatically rotate event advertisements using JavaScript
-- Admin management for reservations and events
+If a matching event exists, the form displays a message asking the organizer to choose another date or location. The new event is saved only when validation succeeds.
+
+| Existing event | New event request | Result of the conflict check |
+|---|---|---|
+| Tacoma, WA — December 12 | Tacoma, WA — December 12 | Conflict detected |
+| Tacoma, WA — December 12 | Tacoma, WA — December 13 | No matching conflict |
+| Tacoma, WA — December 12 | Bellevue, WA — December 12 | No matching conflict |
+
+The current check compares calendar dates, so events at different times on the same day can still conflict.
+
+### Planned Distance-Based Check
+
+A future version will check the distance between event locations. The proposed starting distance is 30 miles, subject to testing and community feedback.
+
+This would help identify conflicts between nearby cities, such as Seattle and Bellevue.
+
+## Application Structure
+
+The project follows the Model-View-Controller pattern.
+
+| Component | Responsibility |
+|---|---|
+| Models | Represent event information, locations, and categories. |
+| Views | Display event lists, forms, and validation messages. |
+| EventsController | Handle event requests and coordinate validation and database operations. |
+| ApplicationDbContext | Provide access to stored data through Entity Framework Core. |
+| SQL Server | Store application data. |
+| Identity pages | Provide account registration and login. |
+
+### How Event Creation Works
+
+1. The organizer fills out the event form.
+2. ASP.NET Core binds the submitted values to an `Event` object.
+3. The controller validates the data and selected location.
+4. `HasBookingConflict` queries existing events through `ApplicationDbContext`.
+5. If a conflict exists, the controller adds a validation error and returns the form.
+6. If validation succeeds, Entity Framework Core saves the event.
+
+## Technical Decisions
+
+### Separate Event, Location, and Category Models
+
+Multiple events can share a location or category. Keeping these records separate allows events to reference existing data and reduces repeated information.
+
+### Server-Side Conflict Validation
+
+The controller checks for conflicts before saving a new event. The result is connected to the event date field so the organizer can see what needs to change.
+
+### Entity Framework Core Migrations
+
+Migrations track database structure changes and help another developer create or update the database when setting up the project.
+
+### ASP.NET Core Identity
+
+Identity provides the account system used for registration and login. Event management also uses the signed-in user's identity to check ownership.
+
+## My Contribution and Learning
+
+I worked on the event models, event management pages, account setup, filtering, and scheduling conflict checks.
+
+Through this project, I practiced:
+
+- Connecting forms, controllers, models, and database operations.
+- Using related records for event locations and categories.
+- Writing queries to filter events and detect conflicts.
+- Returning validation messages to the correct form field.
+- Troubleshooting registration errors.
+- Using GitHub issues to organize work and Git to track changes.
+
+One problem I investigated was an HTTP 400 error when submitting the registration form. This helped me understand how Razor configuration, Tag Helpers, and form submission work together.
 
 ## Technologies
 
-- ASP.NET Core MVC
-- C#
-- Entity Framework Core
-- SQL Server
-- ASP.NET Core Identity
-- HTML
-- CSS
-- Bootstrap 5
-- JavaScript
-- Git and GitHub
+| Technology | Use in the project |
+|---|---|
+| C# and ASP.NET Core MVC | Application logic and request handling |
+| Entity Framework Core | Database queries and migrations |
+| SQL Server | Data storage |
+| ASP.NET Core Identity | Account registration and login |
+| Razor, HTML, and CSS | Forms and page content |
+| Bootstrap 5 | Responsive layout and styling |
+| JavaScript | Browser interactions |
+| Git and GitHub | Version control and issue tracking |
 
 ## Getting Started
 
-These steps explain how to run the project on another computer.
-
 ### Requirements
 
-- Visual Studio with ASP.NET and web development tools
-- A compatible .NET SDK
-- SQL Server or SQL Server LocalDB
-- Entity Framework Core tools
+- Visual Studio with the ASP.NET and web development workload.
+- A .NET SDK compatible with the `TargetFramework` in the application’s `.csproj` file.
+- SQL Server or SQL Server LocalDB.
+- Entity Framework Core tools.
 
-### Installation
-
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/fsengele/CommunityEventScheduler.git
 ```
 
-**2. Open the project**
+### 2. Open the Solution
 
-Open the solution file in Visual Studio.
+Open `CommunityEventScheduler.slnx` in a compatible version of Visual Studio.
 
-**3. Configure the database**
+Restore the project's NuGet packages and select the web application as the startup project.
 
-Check the SQL Server connection string in `appsettings.json` and make sure it matches your local SQL Server setup.
+### 3. Configure the Database
 
-Do not commit real passwords or other secrets to GitHub.
+Check the connection string used by the application and update it for your SQL Server instance.
 
-**4. Apply database migrations**
+Use local configuration or User Secrets for private credentials.
 
-Open Visual Studio and go to:
+### 4. Apply Migrations
 
-Tools → NuGet Package Manager → Package Manager Console
+In Visual Studio, open **Tools → NuGet Package Manager → Package Manager Console**.
 
-Run:
+Select the project containing `ApplicationDbContext` and its migrations as the default project, then run:
 
 ```powershell
 Update-Database
 ```
 
-This command applies the Entity Framework Core migrations to create or update the database.
+### 5. Run the Application
 
-**5. Run the application**
+Start the application using its HTTPS profile.
 
-Start the project using the HTTPS profile in Visual Studio.
+Open the Home, Events, Register, and Login pages to check the local setup.
 
-Open the website and test the Home, Events, Register, and Login pages.
+## Demonstration and Manual Checks
 
-**Note:** The setup instructions may need to be updated based on the final .NET version, database connection, and project configuration.
+Use the following walkthrough to demonstrate the main feature.
 
-## Project Goal
+1. Register an account and sign in.
+2. Create an event in Tacoma on an available date.
+3. Confirm that the event appears in the event list.
+4. Try to create a second event in Tacoma on the same date.
+5. Check that the form displays a conflict message and keeps the second event from being saved.
+6. Change the second event to an available date and submit again.
+7. Use the city and date filters to find the saved events.
 
-The goal of Community Event Scheduler is to provide one place where members of the Congolese community in Washington State can see upcoming events before planning their own.
+Also check that required fields display validation messages and that edit and delete permissions behave as expected.
 
-By checking dates and locations, organizers can avoid scheduling major events too close to each other.
+These are manual verification steps. Results should be confirmed against the version being demonstrated.
 
-The website will also help organizers advertise their events by displaying event information and invitations.
+## Next Steps
 
-We want to help our community plan better, communicate better, and avoid unnecessary scheduling conflicts.
+- Extend conflict validation to event edits.
+- Review how booking status should affect date availability.
+- Handle simultaneous reservation requests consistently.
+- Add distance-based conflict detection.
+- Complete and test the reservation and payment workflow.
+- Send reservation confirmation emails.
+- Support event invitation and flyer uploads.
+- Display event advertisements.
+- Continue improving accessibility and test coverage.
+
+## Project Activity
+
+- [Issues](https://github.com/fsengele/CommunityEventScheduler/issues)
+- [Pull requests](https://github.com/fsengele/CommunityEventScheduler/pulls)
+- [Commit history](https://github.com/fsengele/CommunityEventScheduler/commits/main)
 
 ## Author
 
-Francis Sengele
+**Francis Sengele**
 
-GitHub: https://github.com/fsengele
+Computer Programming student at Clover Park Technical College.
+
+[GitHub Profile](https://github.com/fsengele)
